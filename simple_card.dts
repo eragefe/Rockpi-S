@@ -40,11 +40,11 @@
                                 simple-audio-card,format = "i2s";
                                 simple-audio-card,bitclock-master = <&cpu_dai>;
                                 simple-audio-card,frame-master = <&cpu_dai>;
-                                simple-audio-card,mclk-fs = <256>;
                                 status = "okay";
                                 
                                 cpu_dai: simple-audio-card,cpu {
                                 sound-dai = <&i2s_8ch_0>;
+                                system-clock-frequency = <24576000>;
                                 };
                                 
                                 codec_dai: simple-audio-card,codec {

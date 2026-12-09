@@ -1,0 +1,29 @@
+--- /root/i2s-driver/armbian-6.18-original/rockchip_i2s_tdm.c	2026-11-26 23:57:40.873242375 +0000
++++ /root/i2s-driver/tx-always-on-clean/rockchip_i2s_tdm.c	2026-11-28 01:24:57.718412480 +0000
+@@ -308,10 +308,9 @@
+ 		else
+ 			rockchip_disable_rde(i2s_tdm->regmap);
+ 
+-		if (--i2s_tdm->refcount == 0) {
++		if (--i2s_tdm->refcount == 0)
+ 			rockchip_snd_xfer_clear(i2s_tdm,
+ 						I2S_CLR_TXC | I2S_CLR_RXC);
+-		}
+ 	}
+ 	spin_unlock_irqrestore(&i2s_tdm->lock, flags);
+ }
+@@ -325,9 +324,12 @@
+ 				   I2S_XFER_TXS_START,
+ 				   I2S_XFER_TXS_START);
+ 	} else {
+-		rockchip_disable_tde(i2s_tdm->regmap);
++		/* Keep playback clocks running across STOP and PAUSE. */
++		rockchip_enable_tde(i2s_tdm->regmap);
+ 
+-		rockchip_snd_xfer_clear(i2s_tdm, I2S_CLR_TXC);
++		regmap_update_bits(i2s_tdm->regmap, I2S_XFER,
++				   I2S_XFER_TXS_START,
++				   I2S_XFER_TXS_START);
+ 	}
+ }
+ 
